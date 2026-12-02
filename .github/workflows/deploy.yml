@@ -1,4 +1,4 @@
-name: Deploy Clark & Wolcott Website to GitHub Pages
+name: Deploy to GitHub Pages
 
 on:
   push:
@@ -17,41 +17,81 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build-and-deploy:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install
+          fi
+
+      - name: Setup GitHub Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Build production bundle
+        env:
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+        run: |
+          BASE_HREF="${BASE_PATH%/}/"
+          npx ng build --configuration production --base-href "${BASE_HREF}"
+
+      - name: Prepare static output for GitHub Pages
+        env:
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+        run: |
+          DIST_DIR="dist/app/browser"
+
+          if [ -f "${DIST_DIR}/index.csr.html" ] && [ ! -f "${DIST_DIR}/index.html" ]; then
+            cp "${DIST_DIR}/index.csr.html" "${DIST_DIR}/index.html"
+          fi
+
+          cp "${DIST_DIR}/index.html" "${DIST_DIR}/404.html"
+          touch "${DIST_DIR}/.nojekyll"
+
+          if [ -n "${BASE_PATH}" ] && [ "${BASE_PATH}" != "/" ]; then
+            node -e '
+              const fs = require("fs");
+              const path = require("path");
+              const base = process.env.BASE_PATH.replace(/\/$/, "");
+              const dir = "dist/app/browser";
+              for (const name of fs.readdirSync(dir)) {
+                if (!/\.(html|js)$/.test(name)) continue;
+                const file = path.join(dir, name);
+                const raw = fs.readFileSync(file, "utf8");
+                const updated = raw
+                  .replaceAll("\"/images/", "\"" + base + "/images/")
+                  .replaceAll("\x27/images/", "\x27" + base + "/images/");
+                if (updated !== raw) {
+                  fs.writeFileSync(file, updated, "utf8");
+                }
+              }
+            '
+          fi
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: './dist/app/browser'
+
+  deploy:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
-
+    needs: build
     steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js Environment
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-          cache: 'npm'
-
-      - name: Install Dependencies
-        run: npm ci || npm install
-
-      - name: Build Application
-        run: npm run build -- --configuration production
-
-      - name: Ensure Jekyll Assets & .nojekyll in Dist Output
-        run: |
-          cp public/.nojekyll dist/ || touch dist/.nojekyll
-          cp public/_config.yml dist/ || true
-
-      - name: Setup Pages
-        uses: actions/configure-pages@v4
-
-      - name: Upload Pages Artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: './dist'
-
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
