@@ -398,90 +398,44 @@
       <app-market-report [darkMode]="darkMode()" (navigateHome)="navigateSection($event)"></app-market-report>
     } @else {
     <!-- Hero Banner -->
-    <section id="hero" class="relative min-h-[640px] lg:min-h-[720px] flex items-center justify-center overflow-hidden bg-stone-950 text-white">
+    <section id="hero" class="relative min-h-[540px] lg:min-h-[650px] flex flex-col justify-between overflow-hidden bg-stone-950 text-white">
       <div class="absolute inset-0 z-0">
         <img 
-          src="/images/Historic Restoration/549274_565074393516459_1267360324_n.jpg" 
-          alt="Clark and Wolcott Historic Masonry Restoration" 
+          src="/images/before-after/heritage_pier_after_1796181717101.jpg" 
+          alt="Clark and Wolcott Historic Fieldstone & Porch Restoration" 
           referrerpolicy="no-referrer"
-          class="w-full h-full object-cover object-center opacity-40 scale-105 transform filter contrast-125" 
+          class="w-full h-full object-cover object-center brightness-[0.82]" 
         />
-        <div class="absolute inset-0 bg-gradient-to-t from-stone-950 via-stone-950/70 to-stone-900/60"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-stone-950/85 via-stone-950/65 to-stone-950/35"></div>
       </div>
 
-      <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
-        <!-- Trust badge -->
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-semibold tracking-wider uppercase mb-6 backdrop-blur-sm">
-          <mat-icon class="text-xs" style="font-size: 16px; width: 16px; height: 16px;">history_edu</mat-icon>
-          Historic Restoration Specialists &bull; Rochester, NY &bull; Est. 1991
-        </div>
-
-        <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-serif font-bold tracking-tight leading-tight text-white mb-6">
-          Quality Craftsmanship <br class="hidden sm:inline" />
-          <span class="text-amber-400 font-serif italic">You Can Count On</span>
-        </h1>
-
-        <p class="text-lg sm:text-xl text-stone-300 max-w-3xl mx-auto font-light leading-relaxed mb-10">
-          Welcome to Clark & Wolcott Masonry and Construction. We specialize in residential and commercial masonry, historic restoration, and remodeling services. Built on quality, safety, and customer satisfaction.
+      <div class="relative z-10 w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 pb-10 text-center">
+        <p class="text-xs sm:text-sm font-semibold tracking-wide text-amber-300 mb-3 [text-shadow:0_2px_8px_rgba(0,0,0,0.9)]">
+          Historic Restoration Specialists &middot; Rochester, NY &middot; Est. 1991
         </p>
 
-        <!-- CTA Action Buttons -->
-        <div class="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-4">
-          <a href="#calculator" (click)="navigateSection('calculator'); $event.preventDefault()" class="w-full sm:w-auto inline-flex items-center justify-center px-7 py-3.5 rounded-full text-base font-semibold text-stone-950 bg-amber-400 hover:bg-amber-300 transition-all duration-300 shadow-xl hover:shadow-2xl transform hover:-translate-y-0.5">
-            <mat-icon class="mr-2">calculate</mat-icon>
-            Calculate Estimate
-          </a>
-          <button type="button" (click)="openCompetitorsPage('top')" class="w-full sm:w-auto inline-flex items-center justify-center px-7 py-3.5 rounded-full text-base font-bold text-amber-300 bg-amber-950/80 hover:bg-amber-900 border border-amber-600/60 backdrop-blur-sm transition-all duration-300 shadow-lg transform hover:-translate-y-0.5 cursor-pointer">
-            <mat-icon class="mr-2">analytics</mat-icon>
-            Us vs. Competitors Report
-          </button>
-          <a href="#gallery" (click)="navigateSection('gallery'); $event.preventDefault()" class="w-full sm:w-auto inline-flex items-center justify-center px-7 py-3.5 rounded-full text-base font-semibold text-white bg-white/10 hover:bg-white/20 border border-white/20 backdrop-blur-sm transition-all duration-300">
-            <mat-icon class="mr-2">photo_library</mat-icon>
-            View Work Portfolio
-          </a>
-        </div>
+        <h1 class="text-4xl sm:text-6xl lg:text-7xl font-serif font-bold tracking-tight leading-tight text-white text-balance [text-shadow:0_4px_16px_rgba(0,0,0,0.85)]">
+          Clark &amp; Wolcott
+        </h1>
 
-        <!-- Key Badges Strip -->
-        <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto border-t border-stone-800 pt-8 text-left">
-          <div class="flex items-center space-x-3">
-            <div class="w-10 h-10 rounded-lg bg-amber-500/10 flex items-center justify-center text-amber-400 flex-shrink-0">
-              <mat-icon>workspace_premium</mat-icon>
-            </div>
-            <div>
-              <p class="text-sm font-semibold text-white">35+ Years</p>
-              <p class="text-xs text-stone-400">Owner Experience</p>
-            </div>
-          </div>
+        <p class="text-lg sm:text-2xl font-serif font-semibold text-amber-200 mt-3 text-balance [text-shadow:0_2px_12px_rgba(0,0,0,0.9)]">
+          Masonry &amp; Construction &mdash; Quality Craftsmanship You Can Count On
+        </p>
 
-          <div class="flex items-center space-x-3">
-            <div class="w-10 h-10 rounded-lg bg-amber-500/10 flex items-center justify-center text-amber-400 flex-shrink-0">
-              <mat-icon>gavel</mat-icon>
-            </div>
-            <div>
-              <p class="text-sm font-semibold text-white">Historic Codes</p>
-              <p class="text-xs text-stone-400">Board Compliant</p>
-            </div>
-          </div>
+        <p class="text-sm sm:text-base text-white font-medium max-w-2xl mx-auto mt-4 leading-relaxed [text-shadow:0_2px_10px_rgba(0,0,0,0.95)]">
+          Specializing in historic brick and stone restoration, residential masonry, remodeling, and commercial masonry across Greater Rochester and Upstate New York.
+        </p>
+      </div>
 
-          <div class="flex items-center space-x-3">
-            <div class="w-10 h-10 rounded-lg bg-amber-500/10 flex items-center justify-center text-amber-400 flex-shrink-0">
-              <mat-icon>palette</mat-icon>
-            </div>
-            <div>
-              <p class="text-sm font-semibold text-white">Mortar Match</p>
-              <p class="text-xs text-stone-400">Custom Lime Blends</p>
-            </div>
-          </div>
-
-          <div class="flex items-center space-x-3">
-            <div class="w-10 h-10 rounded-lg bg-amber-500/10 flex items-center justify-center text-amber-400 flex-shrink-0">
-              <mat-icon>verified_user</mat-icon>
-            </div>
-            <div>
-              <p class="text-sm font-semibold text-white">Fully Insured</p>
-              <p class="text-xs text-stone-400">Residential & Commercial</p>
-            </div>
-          </div>
+      <div class="relative z-10 w-full bg-stone-950/75 backdrop-blur-xs border-t border-white/20">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs sm:text-sm text-white font-semibold">
+          <span>35+ Years Owner Experience</span>
+          <span aria-hidden="true" class="text-amber-400 hidden sm:inline">&middot;</span>
+          <span>Historic Board Compliant</span>
+          <span aria-hidden="true" class="text-amber-400 hidden sm:inline">&middot;</span>
+          <span>Custom Lime Mortar</span>
+          <span aria-hidden="true" class="text-amber-400 hidden sm:inline">&middot;</span>
+          <span>Residential &amp; Commercial</span>
         </div>
       </div>
     </section>
