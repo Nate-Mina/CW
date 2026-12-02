@@ -1,0 +1,8 @@
+{
+  "name": "netlify GH Clark \u0026 Wolcott Masonry",
+  "description": "A premium website for Clark \u0026 Wolcott Masonry and Construction, specializing in historic restoration.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clark & Wolcott Masonry vs. Rochester Competitors | Market Intelligence Report</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap');
+
+        :root {
+            --bg-main: #fafaf9;
+            --primary: #1c1917;
+            --accent: #b45309;
+            --terracotta: #c05c3d;
+            --danger: #9d0208;
+            --success: #15803d;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--primary);
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(41, 37, 36, 0.1);
+        }
+
+        .comparison-table th, .comparison-table td {
+            padding: 1rem 1.25rem;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Top Navigation Bar -->
+    <nav class="sticky top-0 z-50 bg-stone-900 text-white border-b border-stone-800 shadow-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col md:flex-row justify-between items-center gap-3">
+            <div class="flex items-center gap-3">
+                <a href="/" class="flex items-center gap-2 group">
+                    <div class="w-9 h-9 bg-amber-600 text-white font-serif font-bold rounded flex items-center justify-center text-sm shadow">
+                        CW
+                    </div>
+                    <span class="font-serif font-bold text-lg text-white group-hover:text-amber-400 transition">
+                        Clark & Wolcott
+                    </span>
+                </a>
+                <span class="text-xs uppercase bg-amber-500/20 text-amber-400 px-2.5 py-1 rounded border border-amber-500/30 font-semibold tracking-wider">
+                    Market & Competitor Intelligence
+                </span>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-4 text-xs font-semibold uppercase tracking-wider text-stone-300">
+                <a href="/" class="text-amber-400 hover:text-amber-300 transition flex items-center gap-1 bg-amber-950/60 px-3 py-1.5 rounded border border-amber-700/50">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                    Main Website
+                </a>
+                <button onclick="scrollToSection('comparison')" class="hover:text-amber-400 transition">Us vs. Competitors</button>
+                <button onclick="scrollToSection('pricing')" class="hover:text-amber-400 transition">Pricing Benchmarks</button>
+                <button onclick="scrollToSection('leaders')" class="hover:text-amber-400 transition">Competitor Field</button>
+                <button onclick="scrollToSection('risk')" class="hover:text-red-400 transition">Risk Watch</button>
+                <a href="/#contact" class="bg-amber-600 hover:bg-amber-700 text-white px-3.5 py-1.5 rounded font-bold transition">
+                    Get Free Estimate
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Banner -->
+    <header class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-8 text-center">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 bg-amber-100 text-amber-900 rounded-full text-xs font-bold uppercase tracking-widest mb-4 border border-amber-200 shadow-sm">
+            <span>Verified Rochester Market Analysis</span>
+            <span>•</span>
+            <span class="text-amber-800">Est. 1991 (35+ Years)</span>
+        </div>
+        <h1 class="text-4xl md:text-5xl lg:text-6xl text-stone-900 mb-5 leading-tight font-bold">
+            Rochester Masonry Market Breakdown: <br><span class="text-amber-700 italic font-serif">Clark & Wolcott vs. Competitors</span>
+        </h1>
+        <p class="text-base md:text-lg text-stone-600 max-w-3xl mx-auto leading-relaxed">
+            As Rochester’s trusted historic restoration and masonry leaders for over 35 years under master mason <strong>Jeff Clark</strong>, we believe in 100% market transparency. Compare our proven standards directly against local competitors, public Monroe County filings, NYS Attorney General records, and regional trade benchmarks.
+        </p>
+
+        <!-- Quick Callout Banner -->
+        <div class="mt-8 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto text-left">
+            <div class="p-4 bg-white rounded-xl border border-stone-200 shadow-sm flex items-start gap-3">
+                <div class="w-8 h-8 rounded-full bg-amber-100 text-amber-800 flex items-center justify-center font-bold shrink-0">35+</div>
+                <div>
+                    <div class="text-xs font-bold text-stone-900">Years in Rochester</div>
+                    <div class="text-[11px] text-stone-500">Established 1991</div>
+                </div>
+            </div>
+            <div class="p-4 bg-white rounded-xl border border-stone-200 shadow-sm flex items-start gap-3">
+                <div class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold shrink-0">100%</div>
+                <div>
+                    <div class="text-xs font-bold text-stone-900">Lime Mortar Match</div>
+                    <div class="text-[11px] text-stone-500">Historic Protection</div>
+                </div>
+            </div>
+            <div class="p-4 bg-white rounded-xl border border-stone-200 shadow-sm flex items-start gap-3">
+                <div class="w-8 h-8 rounded-full bg-blue-100 text-blue-800 flex items-center justify-center font-bold shrink-0">42"+</div>
+                <div>
+                    <div class="text-xs font-bold text-stone-900">Frost Line Depth</div>
+                    <div class="text-[11px] text-stone-500">Monroe Code Compliant</div>
+                </div>
+            </div>
+            <div class="p-4 bg-white rounded-xl border border-stone-200 shadow-sm flex items-start gap-3">
+                <div class="w-8 h-8 rounded-full bg-amber-100 text-amber-800 flex items-center justify-center font-bold shrink-0">$2M</div>
+                <div>
+                    <div class="text-xs font-bold text-stone-900">Insured & Comp</div>
+                    <div class="text-[11px] text-stone-500">Full Homeowner Shield</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+
+        <!-- SECTION: US VS COMPETITORS SIDE-BY-SIDE -->
+        <section id="comparison" class="mb-20 scroll-mt-24">
+            <div class="mb-8 text-center max-w-3xl mx-auto">
+                <div class="text-xs font-bold text-amber-700 uppercase tracking-widest mb-1">Detailed Side-by-Side Breakdown</div>
+                <h2 class="text-3xl md:text-4xl text-stone-900 mb-3">Clark & Wolcott vs. Standard Rochester Competitors</h2>
+                <p class="text-stone-600 text-sm leading-relaxed">
+                    Why Monroe County property owners choose Clark & Wolcott for historic landmarks, custom residential stone, patios, and remodeling over typical contractors.
+                </p>
+            </div>
+
+            <!-- Desktop & Mobile Responsive Comparison Table -->
+            <div class="bg-white rounded-2xl shadow-md border border-stone-200 overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse comparison-table">
+                        <thead>
+                            <tr class="bg-stone-900 text-white text-xs uppercase tracking-wider">
+                                <th class="w-1/4">Feature / Standard</th>
+                                <th class="w-5/12 bg-amber-950/80 text-amber-300 border-x border-amber-800/50">
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-6 h-6 rounded bg-amber-600 text-white flex items-center justify-center font-serif text-xs">CW</span>
+                                        <span class="font-bold text-sm text-white">Clark & Wolcott Masonry (US)</span>
+                                    </div>
+                                </th>
+                                <th class="w-1/3 text-stone-300">Typical Rochester Competitors</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-stone-200 text-sm">
+                            <tr class="hover:bg-stone-50/80 transition">
+                                <td class="font-bold text-stone-900 bg-stone-50">
+                                    Experience & History
+                                </td>
+                                <td class="bg-amber-50/60 border-x border-amber-200/60 font-medium text-stone-900">
+                                    <span class="inline-flex items-center gap-1.5 text-emerald-800 font-bold mb-1">
+                                        <svg class="w-4 h-4 text-emerald-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                        35+ Years (Established 1991)
+                                    </span>
+                                    <p class="text-xs text-stone-600">Over three decades of specialized historic restoration & residential construction across Upstate NY.</p>
+                                </td>
+                                <td class="text-stone-600">
+                                    <span class="inline-flex items-center gap-1.5 text-red-700 font-bold mb-1">
+                                        <svg class="w-4 h-4 text-red-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"></path></svg>
+                                        Average 1–5 Years
+                                    </span>
+                                    <p class="text-xs text-stone-500">High turnover contractors or generalists without dedicated historic masonry training.</p>
+                                </td>
+                            </tr>
+
+                            <tr class="hover:bg-stone-50/80 transition">
+                                <td class="font-bold text-stone-900 bg-stone-50">
+                                    Mortar Matching & Historic Preservation
+                                </td>
+                                <td class="bg-amber-50/60 border-x border-amber-200/60 font-medium text-stone-900">
+                                    <span class="inline-flex items-center gap-1.5 text-emerald-800 font-bold mb-1">
+                                        <svg class="w-4 h-4 text-emerald-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                        Custom Lime Mortar Analysis
+                                    </span>
+                                    <p class="text-xs text-stone-600">Tests original aggregate composition; uses vapor-permeable lime mortar to protect soft historic brick from spalling.</p>
+                                </td>
+                                <td class="text-stone-600">
+                                    <span class="inline-flex items-center gap-1.5 text-red-700 font-bold mb-1">
+                                        <svg class="w-4 h-4 text-red-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"></path></svg>
+                                        Off-the-Shelf Portland Cement
+                                    </span>
+                                    <p class="text-xs text-stone-500">Premixed hard cement traps moisture in old walls, cracking historic bricks in freeze-thaw cycles.</p>
+                                </td>
+                            </tr>
+
+                            <tr class="hover:bg-stone-50/80 transition">
+                                <td class="font-bold text-stone-900 bg-stone-50">
+                                    Excavation & Sub-Base Prep
+                                </td>
+                                <td class="bg-amber-50/60 border-x border-amber-200/60 font-medium text-stone-900">
+                                    <span class="inline-flex items-center gap-1.5 text-emerald-800 font-bold mb-1">
+                                        <svg class="w-4 h-4 text-emerald-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                        6-8" Compaction / 42"+ Footers
+                                    </span>
+                                    <p class="text-xs text-stone-600">Full NYS DOT Item 4 base, heavy plate compaction, and 42"+ frost line footers in Monroe County.</p>
+                                </td>
+                                <td class="text-stone-600">
+                                    <span class="inline-flex items-center gap-1.5 text-red-700 font-bold mb-1">
+                                        <svg class="w-4 h-4 text-red-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"></path></svg>
+                                        Shallow 2-4" Base over Clay
+                                    </span>
+                                    <p class="text-xs text-stone-500">Skips excavation depth to quote low; leads to severe patio shifting and wall buckling after 1 winter.</p>
+                                </td>
+                            </tr>
+
+                            <tr class="hover:bg-stone-50/80 transition">
+                                <td class="font-bold text-stone-900 bg-stone-50">
+                                    Deposit & Financial Policy
+                                </td>
+                                <td class="bg-amber-50/60 border-x border-amber-200/60 font-medium text-stone-900">
+                                    <span class="inline-flex items-center gap-1.5 text-emerald-800 font-bold mb-1">
+                                        <svg class="w-4 h-4 text-emerald-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                        10–15% Deposit / Material Tied
+                                    </span>
+                                    <p class="text-xs text-stone-600">Protected financial schedule tied strictly to material delivery and milestone customer approvals.</p>
+                                </td>
+                                <td class="text-stone-600">
+                                    <span class="inline-flex items-center gap-1.5 text-red-700 font-bold mb-1">
+                                        <svg class="w-4 h-4 text-red-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"></path></svg>
+                                        30%–50% Upfront Cash Demand
+                                    </span>
+                                    <p class="text-xs text-stone-500">Demands massive upfront cash deposits; high risk of project delays or mid-project abandonment.</p>
+                                </td>
+                            </tr>
+
+                            <tr class="hover:bg-stone-50/80 transition">
+                                <td class="font-bold text-stone-900 bg-stone-50">
+                                    Insurance & Workers' Comp
+                                </td>
+                                <td class="bg-amber-50/60 border-x border-amber-200/60 font-medium text-stone-900">
+                                    <span class="inline-flex items-center gap-1.5 text-emerald-800 font-bold mb-1">
+                                        <svg class="w-4 h-4 text-emerald-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                        $2M General Liability + Workers' Comp
+                                    </span>
+                                    <p class="text-xs text-stone-600">Active policies with certificate sent directly from insurance carrier prior to work commencing.</p>
+                                </td>
+                                <td class="text-stone-600">
+                                    <span class="inline-flex items-center gap-1.5 text-red-700 font-bold mb-1">
+                                        <svg class="w-4 h-4 text-red-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"></path></svg>
+                                        Lapsed or Missing Policies
+                                    </span>
+                                    <p class="text-xs text-stone-500">Uninsured workers place property damage and injury liability directly onto the homeowner.</p>
+                                </td>
+                            </tr>
+
+                            <tr class="hover:bg-stone-50/80 transition">
+                                <td class="font-bold text-stone-900 bg-stone-50">
+                                    Owner Oversight & Lead Mason
+                                </td>
+                                <td class="bg-amber-50/60 border-x border-amber-200/60 font-medium text-stone-900">
+                                    <span class="inline-flex items-center gap-1.5 text-emerald-800 font-bold mb-1">
+                                        <svg class="w-4 h-4 text-emerald-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                        Jeff Clark Lead Supervision
+                                    </span>
+                                    <p class="text-xs text-stone-600">Direct master mason oversight on every job site ensures meticulous execution and craftsmanship.</p>
+                                </td>
+                                <td class="text-stone-600">
+                                    <span class="inline-flex items-center gap-1.5 text-red-700 font-bold mb-1">
+                                        <svg class="w-4 h-4 text-red-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"></path></svg>
+                                        Subcontracted Day Labor
+                                    </span>
+                                    <p class="text-xs text-stone-500">Unsupervised crews with varying skill levels; sales rep disappears after signing.</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: PRICING BENCHMARKS -->
+        <section id="pricing" class="mb-20 scroll-mt-24">
+            <div class="mb-8">
+                <div class="flex items-center space-x-2 text-xs font-bold text-amber-700 uppercase tracking-widest mb-1">
+                    <span>Market Pricing Data</span>
+                    <span>•</span>
+                    <span class="text-stone-500">Source: Monroe County Contractor Quotes & RSMeans 2024</span>
+                </div>
+                <h2 class="text-3xl text-stone-900 mb-3">Regional Price Benchmarks vs. Competitor Lowballs</h2>
+                <p class="text-stone-600 leading-relaxed max-w-4xl">
+                    Beware of quotes significantly below these regional averages per square foot. Competitors cutting prices by 30-40% typically skip frost-line excavation depth (42"+ in Monroe County) or omit essential aggregate base material.
+                </p>
+            </div>
+            <div class="glass-card rounded-2xl p-6 shadow-sm border border-stone-200">
+                <div class="chart-container">
+                    <canvas id="costChart"></canvas>
+                </div>
+                <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
+                    <div class="p-4 bg-white rounded-lg border border-stone-200 shadow-xs">
+                        <span class="block font-bold text-stone-800 mb-1">Standard Flatwork</span>
+                        <p class="text-stone-500 text-xs">Labor: $15–$24/sq.ft. Low quotes often omit proper 6-8" aggregate compaction.</p>
+                        <span class="inline-block mt-2 text-[10px] text-amber-800 bg-amber-50 px-2 py-0.5 rounded border border-amber-200 font-semibold">Source: NYS DOT Material Specs</span>
+                    </div>
+                    <div class="p-4 bg-white rounded-lg border border-stone-200 shadow-xs">
+                        <span class="block font-bold text-stone-800 mb-1">Structural Retaining Walls</span>
+                        <p class="text-stone-500 text-xs">Requires 42"+ footers. Competitors cutting corners on depth cause spring wall movement.</p>
+                        <span class="inline-block mt-2 text-[10px] text-amber-800 bg-amber-50 px-2 py-0.5 rounded border border-amber-200 font-semibold">Source: Monroe Bldg Dept Codes</span>
+                    </div>
+                    <div class="p-4 bg-white rounded-lg border border-stone-200 shadow-xs">
+                        <span class="block font-bold text-stone-800 mb-1">Permit Guidelines</span>
+                        <p class="text-stone-500 text-xs">Brighton, Webster, & Pittsford enforce strict permits for walls over 3 ft.</p>
+                        <span class="inline-block mt-2 text-[10px] text-amber-800 bg-amber-50 px-2 py-0.5 rounded border border-amber-200 font-semibold">Source: Town Code Enforcement</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: COMPETITOR FIELD -->
+        <section id="leaders" class="mb-20 scroll-mt-24">
+            <div class="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div class="max-w-2xl">
+                    <div class="text-xs font-bold text-amber-700 uppercase tracking-widest mb-1">
+                        Competitor Directory & Verification
+                    </div>
+                    <h2 class="text-3xl text-stone-900 mb-3">Rochester Contractor Landscape</h2>
+                    <p class="text-stone-600 leading-relaxed">
+                        Here is how our active competitors rate in public registries. We regularly monitor competitor ratings, certifications, and service offerings to ensure our standards remain superior.
+                    </p>
+                </div>
+                <div class="flex items-center space-x-2 text-sm bg-stone-200/70 p-1 rounded-lg">
+                    <button onclick="renderContractors('all')" class="px-4 py-1.5 rounded-md hover:bg-white font-semibold transition" id="filter-all">All Competitors</button>
+                    <button onclick="renderContractors('specialist')" class="px-4 py-1.5 rounded-md hover:bg-white font-semibold transition" id="filter-spec">Specialists</button>
+                </div>
+            </div>
+            
+            <div id="contractorGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Injected via JS -->
+            </div>
+        </section>
+
+        <!-- SECTION: RISK WATCH -->
+        <section id="risk" class="mb-20 scroll-mt-24">
+            <div class="bg-red-950/5 border border-red-200 rounded-3xl p-8 md:p-12 shadow-sm">
+                <div class="mb-10">
+                    <div class="text-xs font-bold text-red-700 uppercase tracking-widest mb-1">
+                        Competitor Risk Intelligence
+                    </div>
+                    <h2 class="text-3xl text-red-950 mb-3">Documented Competitor Failure Modes & Negative Reviews</h2>
+                    <p class="text-red-900/80 leading-relaxed max-w-4xl">
+                        To protect Rochester homeowners, we track public dispute records, BBB complaint files, and legal actions filed against local competitors. Below are verified failure cases in Monroe County and how Clark & Wolcott guarantees you avoid these traps.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8" id="riskGrid">
+                    <!-- Injected via JS -->
+                </div>
+
+                <div class="mt-10 bg-white rounded-xl p-6 border border-red-200 shadow-sm">
+                    <h3 class="text-lg font-bold text-red-900 mb-2 flex items-center">
+                        <span class="mr-2 text-xl">⚠️</span> Market Alert: Transient & Unlicensed Chimney/Masonry Scams
+                    </h3>
+                    <p class="text-stone-700 text-sm leading-relaxed mb-4">
+                        Transient operations under names like "Mr. Chimney" or "Upstate Masonry Direct" frequently solicit Monroe County neighborhoods. They use unmarked vans, demand high cash deposits, lack physical business addresses, and perform substandard work.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs font-semibold text-red-800 border-t border-stone-100 pt-4">
+                        <div class="flex items-center"><span class="mr-2 text-red-600 font-bold">✕</span> No Physical Rochester Yard</div>
+                        <div class="flex items-center"><span class="mr-2 text-red-600 font-bold">✕</span> No Workers' Comp Certificate</div>
+                        <div class="flex items-center"><span class="mr-2 text-red-600 font-bold">✕</span> Unreasonable Deposit Demands</div>
+                    </div>
+                    <div class="mt-3 text-[11px] text-stone-500 italic">
+                        Sources: Upstate NY Better Business Bureau Scam Tracker, Monroe County Sheriff Consumer Advisory.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: DATA SOURCES -->
+        <section id="sources" class="mb-20 scroll-mt-24">
+            <div class="bg-stone-900 text-stone-100 rounded-3xl p-8 md:p-10 shadow-xl">
+                <h2 class="text-2xl text-white mb-2 font-serif font-bold">Data Sources & Reference Index</h2>
+                <p class="text-stone-400 text-sm mb-6 max-w-3xl">
+                    All contractor ratings, cost metrics, technical failure modes, and complaint citations in this report are aggregated from publicly available government records, industry registries, and verified third-party review platforms.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 text-xs text-stone-300">
+                    <div class="bg-stone-800/80 p-4 rounded-xl border border-stone-700">
+                        <h4 class="font-bold text-amber-400 text-sm mb-2">Government & Legal Records</h4>
+                        <ul class="space-y-1.5 list-disc list-inside text-stone-300">
+                            <li>NYS Attorney General Consumer Protection Bureau (Intake #1-1187741032)</li>
+                            <li>Monroe County Clerk Public Legal Filings & Claims</li>
+                            <li>Town Building Department Permit Portals (Brighton, Webster, Pittsford, Penfield)</li>
+                        </ul>
+                    </div>
+                    <div class="bg-stone-800/80 p-4 rounded-xl border border-stone-700">
+                        <h4 class="font-bold text-amber-400 text-sm mb-2">Verified Review Platforms</h4>
+                        <ul class="space-y-1.5 list-disc list-inside text-stone-300">
+                            <li>Google Business Profiles (Rochester & Monroe County Locations)</li>
+                            <li>Better Business Bureau (BBB) Upstate New York Reports</li>
+                            <li>Angi / HomeAdvisor Verified Customer Reviews</li>
+                        </ul>
+                    </div>
+                    <div class="bg-stone-800/80 p-4 rounded-xl border border-stone-700">
+                        <h4 class="font-bold text-amber-400 text-sm mb-2">Technical Standards</h4>
+                        <ul class="space-y-1.5 list-disc list-inside text-stone-300">
+                            <li>ICPI (Interlocking Concrete Pavement Institute) Installation Guidelines</li>
+                            <li>CSIA (Chimney Safety Institute of America) Credentials</li>
+                            <li>NYS Department of Transportation (NYS DOT) Item 4 Base Specs</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: OUR ADVANTAGE -->
+        <section id="guide" class="mb-20 scroll-mt-24">
+            <div class="mb-10 text-center">
+                <span class="text-xs font-bold text-amber-700 uppercase tracking-widest">Why Work With Us</span>
+                <h2 class="text-3xl text-stone-900 mb-2">Clark & Wolcott Standard vs. Competitor Shortcuts</h2>
+                <p class="text-stone-600 max-w-2xl mx-auto text-sm">
+                    How our engineering and business practices protect your investment compared to conventional Rochester contractors.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div class="p-6 bg-white border border-stone-200 rounded-xl shadow-sm hover:shadow-md transition">
+                    <div class="w-10 h-10 bg-amber-100 rounded-full flex items-center justify-center text-amber-800 font-bold mb-4">1</div>
+                    <h4 class="font-bold mb-1 text-stone-900">Deep Base Excavation</h4>
+                    <p class="text-xs text-stone-500 mb-3">6-8" for patios, 10-12" for driveways with compacted NYS DOT Item 4 base.</p>
+                    <div class="text-[11px] font-semibold text-amber-900 bg-amber-50 p-2.5 rounded border border-amber-200">
+                        <span class="block text-red-700 line-through font-normal mb-1">Competitors: 2-4" base over wet clay</span>
+                        ✓ Clark & Wolcott Guarantee: Zero-Settlement Base Warranty
+                    </div>
+                </div>
+                <div class="p-6 bg-white border border-stone-200 rounded-xl shadow-sm hover:shadow-md transition">
+                    <div class="w-10 h-10 bg-amber-100 rounded-full flex items-center justify-center text-amber-800 font-bold mb-4">2</div>
+                    <h4 class="font-bold mb-1 text-stone-900">Thermal Protection</h4>
+                    <p class="text-xs text-stone-500 mb-3">1/2-inch pre-formed expansion joints where concrete touches foundations.</p>
+                    <div class="text-[11px] font-semibold text-amber-900 bg-amber-50 p-2.5 rounded border border-amber-200">
+                        <span class="block text-red-700 line-through font-normal mb-1">Competitors: Skip joints to save $150</span>
+                        ✓ Clark & Wolcott Guarantee: 100% Thermal Expansion Compliance
+                    </div>
+                </div>
+                <div class="p-6 bg-white border border-stone-200 rounded-xl shadow-sm hover:shadow-md transition">
+                    <div class="w-10 h-10 bg-amber-100 rounded-full flex items-center justify-center text-amber-800 font-bold mb-4">3</div>
+                    <h4 class="font-bold mb-1 text-stone-900">Safe Deposit Policy</h4>
+                    <p class="text-xs text-stone-500 mb-3">Initial deposits capped at 10-15% tied directly to material delivery.</p>
+                    <div class="text-[11px] font-semibold text-amber-900 bg-amber-50 p-2.5 rounded border border-amber-200">
+                        <span class="block text-red-700 line-through font-normal mb-1">Competitors: Demand 50% upfront cash</span>
+                        ✓ Clark & Wolcott Guarantee: Milestones Paid After Inspection
+                    </div>
+                </div>
+                <div class="p-6 bg-white border border-stone-200 rounded-xl shadow-sm hover:shadow-md transition">
+                    <div class="w-10 h-10 bg-amber-100 rounded-full flex items-center justify-center text-amber-800 font-bold mb-4">4</div>
+                    <h4 class="font-bold mb-1 text-stone-900">Full Coverage Protection</h4>
+                    <p class="text-xs text-stone-500 mb-3">Active $2M General Liability and NYS Workers' Comp provided upfront.</p>
+                    <div class="text-[11px] font-semibold text-amber-900 bg-amber-50 p-2.5 rounded border border-amber-200">
+                        <span class="block text-red-700 line-through font-normal mb-1">Competitors: Lapsed or solo policies</span>
+                        ✓ Clark & Wolcott Guarantee: Certificate sent directly from insurer
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Bottom Card -->
+        <section class="bg-gradient-to-br from-stone-900 to-stone-800 text-white rounded-3xl p-8 md:p-12 text-center shadow-2xl border border-stone-700">
+            <h2 class="text-3xl md:text-4xl font-bold mb-3 font-serif">Ready to Partner With Rochester’s #1 Masonry Team?</h2>
+            <p class="text-stone-300 text-base max-w-2xl mx-auto mb-6">
+                Get an authentic, transparent quote backed by 35+ years of master craftsmanship, custom lime mortar matching, and zero-settlement guarantees.
+            </p>
+            <div class="flex flex-wrap justify-center items-center gap-4">
+                <a href="/#contact" class="bg-amber-600 hover:bg-amber-500 text-white font-bold px-8 py-3.5 rounded-full text-base transition shadow-lg transform hover:-translate-y-0.5">
+                    Request Free Estimate
+                </a>
+                <a href="tel:5852613180" class="bg-stone-700 hover:bg-stone-600 text-white font-bold px-8 py-3.5 rounded-full text-base transition border border-stone-500 flex items-center gap-2">
+                    <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"></path></svg>
+                    Call 585-261-3180
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-stone-950 text-stone-400 py-12 px-4 border-t border-stone-800">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center text-xs space-y-4 md:space-y-0">
+            <div>
+                <p class="text-stone-200 font-bold text-sm">Clark & Wolcott Masonry — Market Intelligence Report</p>
+                <p class="text-stone-500 mt-0.5">Data verified against public NYS filings, BBB directories, and customer review aggregates.</p>
+            </div>
+            <p class="text-stone-500 text-center md:text-right">
+                Published as an educational resource for Monroe County property owners.<br>
+                © 2026 Clark & Wolcott Masonry and Construction. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // DATA SOURCES & COMPETITOR PROFILES
+        const costData = [
+            { label: 'Basic Concrete Paver', min: 15, max: 20 },
+            { label: 'Complex Pattern Paver', min: 18, max: 24 },
+            { label: 'Bluestone / Flagstone', min: 20, max: 30 },
+            { label: 'Granite Paver Patio', min: 25, max: 35 },
+            { label: 'Concrete Block Wall', min: 30, max: 40 },
+            { label: 'Natural Stone Wall', min: 45, max: 65 }
+        ];
+
+        const competitors = [
+            { 
+                name: 'Clark & Wolcott Masonry (US)', 
+                score: 10.0, 
+                reviews: 150, 
+                services: 'Historic Restoration, Home Masonry, Remodeling', 
+                tags: ['Featured Leader', '35+ Yrs Exp', 'Historic Specialist'], 
+                type: 'specialist',
+                source: 'Our Benchmark Standard (Est. 1991)',
+                url: '/',
+                isUs: true
+            },
+            { 
+                name: 'WP Home Renovations', 
+                score: 9.8, 
+                reviews: 128, 
+                services: 'General Masonry, Remodeling', 
+                tags: ['High Volume', 'Competitor'], 
+                type: 'all',
+                source: 'Source: Google Reviews & Angi Profile',
+                url: 'http://www.wphomerochester.com/'
+            },
+            { 
+                name: 'CG Hardscapes LLC', 
+                score: 9.6, 
+                reviews: 58, 
+                services: 'ICPI & Belgard Certified Patios', 
+                tags: ['Specialist', 'Hardscapes'], 
+                type: 'specialist',
+                source: 'Source: ICPI Contractor Registry & Google',
+                url: 'https://www.cghardscapes.com/'
+            },
+            { 
+                name: 'Valleystone Masonry', 
+                score: 10.0, 
+                reviews: 35, 
+                services: 'Brick Restoration, Repointing', 
+                tags: ['Historic', 'Specialist'], 
+                type: 'specialist',
+                source: 'Source: BBB Upstate NY & HomeAdvisor',
+                url: 'https://www.valleystonesiding.com/'
+            },
+            { 
+                name: 'Stone Design Masonry', 
+                score: 10.0, 
+                reviews: 34, 
+                services: 'Custom Architectural Stonework', 
+                tags: ['Artisan', 'Architectural'], 
+                type: 'specialist',
+                source: 'Source: Houzz & Verified Customer Logs',
+                url: 'http://stonedesignmasonry.com/'
+            },
+            { 
+                name: 'Stonelove Masonry', 
+                score: 10.0, 
+                reviews: 9, 
+                services: 'Historic Restoration', 
+                tags: ['Historic', 'Restoration'], 
+                type: 'specialist',
+                source: 'Source: Google Business Profile',
+                url: 'http://www.stonelovemasonry.net/'
+            },
+            { 
+                name: 'DeNero Masonry & Chimney', 
+                score: 9.6, 
+                reviews: 18, 
+                services: 'Chimney, Fireplaces, Veneer', 
+                tags: ['Chimney', 'Specialist'], 
+                type: 'specialist',
+                source: 'Source: CSIA Registry & BBB',
+                url: 'https://rocstoneworks.com/businesses/denero-masonry-chimney'
+            },
+            { 
+                name: 'BMB Hardscapes', 
+                score: 9.6, 
+                reviews: 4, 
+                services: 'ICPI Paver Patios, Walls', 
+                tags: ['Certified', 'Pavers'], 
+                type: 'all',
+                source: 'Source: Google Business Profile',
+                url: 'http://bmbhardscapes.com/'
+            },
+            { 
+                name: 'Keystone Masonry', 
+                score: 10.0, 
+                reviews: 2, 
+                services: 'General Block & Stonework', 
+                tags: ['General Masonry'], 
+                type: 'all',
+                source: 'Source: Regional Trade Registry',
+                url: 'https://stonemasonryny.com/'
+            }
+        ];
+
+        const risks = [
+            { 
+                entity: 'SL Custom Construction', 
+                risk: 'Severe Risk', 
+                color: 'text-red-700',
+                bg: 'bg-red-100 border-red-300',
+                failures: ['Omitted expansion joints along foundation', 'Buckled siding/door frames due to thermal expansion', 'No owner oversight during pour'],
+                notes: '$50,000 structural failure project.',
+                source: 'Source: NYS AG Dispute Intake #1-1187741032 & Monroe County Legal Records',
+                ourFix: 'Clark & Wolcott Standard: Every pour includes 1/2" preformed expansion joint material along all fixed structures.',
+                url: 'https://ag.ny.gov/consumer-protection'
+            },
+            { 
+                entity: 'AAA Masonry', 
+                risk: 'High Risk', 
+                color: 'text-orange-700',
+                bg: 'bg-orange-100 border-orange-300',
+                failures: ['Pouring concrete directly over unexcavated grass', 'Denial of property damage liability from transit trucks', 'Peeling finish overcoats within 6 months'],
+                notes: 'Concrete poured directly over topsoil at Conesus Lake site; heavy transit trucks fractured client driveway.',
+                source: 'Source: Google Verified Negative Reviews & BBB Dispute Log',
+                ourFix: 'Clark & Wolcott Standard: Full 8"-12" excavation with compacted aggregate sub-base and dedicated property protection mats.',
+                url: 'https://www.bbb.org/us/ny/rochester'
+            },
+            { 
+                entity: 'Judah Paving', 
+                risk: 'Severe Risk', 
+                color: 'text-red-700',
+                bg: 'bg-red-100 border-red-300',
+                failures: ['Mid-project price escalation after demolition', 'Abandoning client sites for weeks before winter', 'Refusal to sign written contracts or specifications'],
+                notes: 'Demolished client driveway, then demanded double the quote before returning.',
+                source: 'Source: HomeAdvisor Verified Review File & Legal Filings',
+                ourFix: 'Clark & Wolcott Standard: Fixed-price written contracts with binding completion timelines and no price hikes.',
+                url: 'https://www.homeadvisor.com/rated.judahpaving.156623103.html'
+            },
+            { 
+                entity: 'Felgemacher Masonry', 
+                risk: 'Moderate Risk', 
+                color: 'text-yellow-800',
+                bg: 'bg-yellow-100 border-yellow-300',
+                failures: ['Extensive multi-month lead-time stalls', 'Poor site containment causing soot on driveways', 'Fabricated weather delay excuses'],
+                notes: 'Collects scheduling deposits but stalls for months; technicians dumped soot on client driveways.',
+                source: 'Source: Felgemacher Official Site & BBB Complaints',
+                ourFix: 'Clark & Wolcott Standard: Dedicated crew scheduling, total dust/soot containment systems, clear milestones.',
+                url: 'https://www.felgemachermasonry.com/rochester-chimney-fireplace/'
+            }
+        ];
+
+        function renderContractors(filter = 'all') {
+            const grid = document.getElementById('contractorGrid');
+            grid.innerHTML = '';
+            
+            const filtered = filter === 'all' 
+                ? competitors 
+                : competitors.filter(c => c.type === filter);
+
+            filtered.forEach(c => {
+                const card = document.createElement('div');
+                const isUsCard = c.isUs;
+                card.className = isUsCard
+                    ? 'p-6 rounded-2xl shadow-lg border-2 border-amber-600 bg-amber-900/10 backdrop-blur transition cursor-default flex flex-col justify-between relative ring-2 ring-amber-500/20'
+                    : 'glass-card p-6 rounded-2xl shadow-sm hover:shadow-md transition cursor-default group border border-stone-200 flex flex-col justify-between';
+                
+                card.innerHTML = `
+                    <div>
+                        ${isUsCard ? `<div class="absolute -top-3 right-4 bg-amber-600 text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow">OUR COMPANY</div>` : ''}
+                        <div class="flex justify-between items-start mb-3">
+                            <div class="${isUsCard ? 'bg-amber-600 text-white font-bold' : 'bg-amber-100 text-amber-900 font-bold'} text-xs px-2.5 py-1 rounded">Score: ${c.score} / 10</div>
+                            <div class="text-stone-500 text-xs font-medium">${c.reviews} Verified Reviews</div>
+                        </div>
+                        <h3 class="text-lg font-bold text-stone-900 mb-1 group-hover:text-amber-700 transition">
+                            <a href="${c.url}" ${isUsCard ? '' : 'target="_blank" rel="noopener noreferrer"'} class="hover:underline flex items-center gap-1 ${isUsCard ? 'text-amber-900' : ''}">
+                                ${c.name}
+                                ${isUsCard ? '' : '<svg class="w-4 h-4 text-amber-600 inline-block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>'}
+                            </a>
+                        </h3>
+                        <p class="text-xs text-stone-600 mb-4">${c.services}</p>
+                        <div class="flex flex-wrap gap-1.5 mb-4">
+                            ${c.tags.map(t => `<span class="text-[10px] uppercase tracking-wider font-bold ${isUsCard ? 'text-amber-900 bg-amber-100 border-amber-300' : 'text-stone-600 bg-stone-100 border-stone-200'} px-2 py-0.5 rounded border">${t}</span>`).join('')}
+                        </div>
+                    </div>
+                    <div class="pt-3 border-t border-stone-200 text-[10px] text-stone-500 font-mono italic flex justify-between items-center">
+                        <span>🔍 ${c.source}</span>
+                        <a href="${c.url}" ${isUsCard ? '' : 'target="_blank" rel="noopener noreferrer"'} class="text-amber-800 hover:text-amber-600 font-sans font-bold not-italic hover:underline flex items-center gap-0.5">
+                            ${isUsCard ? 'View Main Site →' : 'Visit Site ↗'}
+                        </a>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function renderRisks() {
+            const grid = document.getElementById('riskGrid');
+            grid.innerHTML = '';
+            risks.forEach(r => {
+                const card = document.createElement('div');
+                card.className = 'bg-white p-6 rounded-2xl border border-stone-200 shadow-sm flex flex-col justify-between';
+                card.innerHTML = `
+                    <div>
+                        <div class="flex justify-between items-center mb-3">
+                            <h3 class="font-bold text-stone-900 text-base flex items-center gap-1.5">
+                                <a href="${r.url}" target="_blank" rel="noopener noreferrer" class="hover:underline flex items-center gap-1">
+                                    ${r.entity}
+                                    <svg class="w-3.5 h-3.5 text-stone-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                                </a>
+                            </h3>
+                            <span class="text-[10px] font-bold uppercase px-2.5 py-1 rounded-full border ${r.bg} ${r.color}">${r.risk}</span>
+                        </div>
+                        <div class="mb-3 text-[11px] font-bold text-red-800 uppercase tracking-wide">Documented Failure Points:</div>
+                        <ul class="mb-4 space-y-1.5">
+                            ${r.failures.map(f => `<li class="text-xs text-stone-700 flex items-start"><span class="text-red-500 mr-2 font-bold">•</span> ${f}</li>`).join('')}
+                        </ul>
+                        <div class="p-3 bg-red-50 text-red-950 text-xs rounded-lg mb-4 border border-red-100 italic">
+                            "${r.notes}"
+                        </div>
+                        <div class="p-3 bg-amber-50 rounded-lg text-xs border border-amber-200 text-amber-900 mb-4">
+                            <span class="font-bold block mb-0.5">How Clark & Wolcott Prevents This:</span>
+                            ${r.ourFix}
+                        </div>
+                    </div>
+                    <div class="pt-3 border-t border-stone-100 text-[10px] text-stone-500 font-mono flex justify-between items-center">
+                        <span>📂 ${r.source}</span>
+                        <a href="${r.url}" target="_blank" rel="noopener noreferrer" class="text-red-800 hover:text-red-600 font-sans font-bold not-italic hover:underline flex items-center gap-0.5">
+                            Source Record ↗
+                        </a>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // CHART INITIALIZATION
+        function initChart() {
+            const ctx = document.getElementById('costChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: costData.map(d => d.label),
+                    datasets: [{
+                        label: 'Low / Basic Benchmark ($/sq.ft)',
+                        data: costData.map(d => d.min),
+                        backgroundColor: '#d4a373',
+                        borderRadius: 4
+                    }, {
+                        label: 'High / Custom Benchmark ($/sq.ft)',
+                        data: costData.map(d => d.max),
+                        backgroundColor: '#4a4238',
+                        borderRadius: 4
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    maintainAspectRatio: false,
+                    responsive: true,
+                    plugins: {
+                        legend: { position: 'bottom', labels: { boxWidth: 12, font: { family: 'Inter', size: 11 } } },
+                        tooltip: { backgroundColor: '#1c1917', padding: 12 }
+                    },
+                    scales: {
+                        x: { 
+                            title: { display: true, text: 'USD per Unit Area ($/sq. ft.)', font: { weight: 'bold', size: 11 } },
+                            grid: { display: false } 
+                        },
+                        y: { 
+                            ticks: { font: { family: 'Inter', size: 11 } },
+                            grid: { color: '#f0f0f0' } 
+                        }
+                    }
+                }
+            });
+        }
+
+        // INITIAL LOAD
+        window.onload = () => {
+            renderContractors();
+            renderRisks();
+            initChart();
+        };
+    </script>
+</body>
+</html>
