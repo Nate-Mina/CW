@@ -202,8 +202,22 @@
           </div>
         </nav>
 
-        <!-- Top Right: Contact Us + Phone Line Underneath & Mobile Actions -->
+        <!-- Top Right: Facebook Link, Contact Us + Phone Line Underneath & Mobile Actions -->
         <div class="flex items-center gap-3 flex-shrink-0">
+          <a
+            href="https://www.facebook.com/ClarkandWolcott"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Clark & Wolcott on Facebook"
+            title="Visit Clark & Wolcott on Facebook"
+            [class]="darkMode()
+              ? 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-stone-700 bg-stone-800/80 text-stone-200 hover:text-amber-400 hover:border-amber-500/60 transition-colors text-xs font-medium whitespace-nowrap'
+              : 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-stone-300 bg-white text-stone-700 hover:text-amber-700 hover:border-amber-600/60 transition-colors text-xs font-medium shadow-xs whitespace-nowrap'"
+          >
+            <mat-icon style="font-size: 18px; width: 18px; height: 18px;">facebook</mat-icon>
+            <span class="hidden sm:inline">Facebook</span>
+          </a>
+
           <div class="hidden md:flex flex-col items-end justify-center leading-tight">
             <a
               href="#contact"
@@ -324,6 +338,15 @@
             <mat-icon class="mr-2">{{ darkMode() ? 'wb_sunny' : 'dark_mode' }}</mat-icon>
             Switch to {{ darkMode() ? 'Light Mode' : 'Dark Mode' }}
           </button>
+          <a
+            href="https://www.facebook.com/ClarkandWolcott"
+            target="_blank"
+            rel="noopener noreferrer"
+            [class]="darkMode() ? 'flex items-center justify-center px-4 py-2.5 text-stone-200 hover:text-amber-400 font-semibold text-sm' : 'flex items-center justify-center px-4 py-2.5 text-stone-800 hover:text-amber-700 font-semibold text-sm'"
+          >
+            <mat-icon class="mr-2" style="font-size: 18px; width: 18px; height: 18px;">facebook</mat-icon>
+            Follow Clark & Wolcott on Facebook
+          </a>
           <a href="tel:5852613180" [class]="darkMode() ? 'flex items-center justify-center px-4 py-2.5 text-amber-400 font-semibold text-sm hover:underline' : 'flex items-center justify-center px-4 py-2.5 text-amber-800 font-semibold text-sm hover:underline'">
             <mat-icon class="mr-2" style="font-size: 18px; width: 18px; height: 18px;">phone</mat-icon>
             Call Clark & Wolcott: 585-261-3180
